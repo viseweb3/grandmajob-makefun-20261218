@@ -1,17 +1,27 @@
-"""Write the entry for this make.fun bounty to /output/entry.txt."""
+"""Explain cloud engineering to Grandma in one sentence."""
 
-import os
+from pathlib import Path
 
-ENTRY = "Grandma, I'm a cloud engineer: I rent other people's computers, stack your photos in them, and fix the roof when it rains inside."
-MAX_CHARS = 200
+# Rent, stack, roof: three household images carry the whole job.
+LINE = (
+    "Grandma, I'm a cloud engineer: I rent other people's computers, "
+    "stack your photos in them, and fix the roof when it rains inside."
+)
+
+
+ENTRY = LINE
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= MAX_CHARS, f"entry is {len(ENTRY)} chars"
-    assert ENTRY == ENTRY.strip(), "entry must not carry padding"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    if len(LINE.split()) > 25:
+        raise ValueError("line must stay within 25 words")
+    if len(LINE) > 200:
+        raise ValueError(f"line is {len(LINE)} characters, over the 200 cap")
+    if LINE.count(".") != 1 or not LINE.endswith("."):
+        raise ValueError("line must be exactly one sentence")
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
